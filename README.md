@@ -28,3 +28,5 @@ After adding entries, run `node tools/build-feed.js` to refresh the RSS feed (`f
 ## License
 
 Code: MIT (see `LICENSE`). Content: CC BY 4.0.
+
+When you change CSS, JS or data, bump the `?v=` value on the three asset links in `index.html` so browsers fetch the new files.
