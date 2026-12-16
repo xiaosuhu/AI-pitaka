@@ -15,11 +15,18 @@ body:
     attributes:
       label: Which question does it belong to?
       options:
-        - Can AI autonomously generate good scientific ideas?
-        - "Does compute decide everything? The bitter lesson and the hardware lottery"
-        - General-purpose or domain-specific models?
-        - AI’s real effect in experiments and data analysis
-        - Another question, or a new one
+        - "Stage 1: Can AI autonomously generate good scientific ideas?"
+        - "Stage 2: Can AI agents reliably find the literature and data a study needs?"
+        - "Stage 2: Will AI-generated content pollute the shared pool of literature and data?"
+        - "Stage 3: How reliable is AI for data cleaning and annotation?"
+        - "Stage 3: Can synthetic data substitute for real data?"
+        - "Stage 4: Does compute decide everything? The bitter lesson and the hardware lottery"
+        - "Stage 5: General-purpose or domain-specific models?"
+        - "Stage 6: Can AI agents carry out a data analysis end to end?"
+        - "Stage 7: Does AI coding make research software more reliable or more fragile?"
+        - "Stage 8: Can AI verify papers’ evidence and reproducibility at scale?"
+        - "Stage 9: How is AI changing peer review and scholarly publishing?"
+        - "Another question, or a new one"
     validations:
       required: true
   - type: textarea

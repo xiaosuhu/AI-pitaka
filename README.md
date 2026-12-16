@@ -17,7 +17,7 @@ To preview locally, open `index.html` in a browser, or run `python3 -m http.serv
 ## Adding content
 
 - **New entry**: add an object to the `E` array in `data/data.js`. Set `ok:0` until it has been checked against the source; the site then shows an "Unverified" badge. `m:1` marks a milestone.
-- **New question**: add a key to `QS` with its `stages`, `title`, `intro`, `open` questions and, once written, a signed `synth`.
+- **New question**: add a key to `QS` with `short`, `status` (`active` or `upcoming`), `stages`, `title`, `intro`, `open` questions and, once written, a signed `synth`. Upcoming questions show as "Coming soon". Cross-stage editor overviews live in `OVERVIEWS`.
 
 ## Contributing
 

@@ -193,3 +193,7 @@ main{view-transition-name:main}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.hero h1 .w,.hero .lede,.hero .btns,.stats{opacity:1;transform:none}.spark i,.bars i{transform:none}.ti::before{transform:none}.hero canvas{display:none}}
 @media(max-width:600px){table{font-size:13px}}
 @media(max-width:600px){.yg .yr+.ti{margin-top:0}.tl{margin-left:12px}.yr{position:static;margin:0 0 6px -26px!important;height:auto;width:auto;text-align:left;font-size:26px}}
+
+.ovw{border:2px dashed var(--brick);background:var(--brickbg);padding:16px 20px;margin:18px 0;display:grid;gap:4px}
+.ovw .tag{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brick)}
+.ovw h3{font-size:20px;margin:0}.ovw p{margin:0;max-width:75ch}

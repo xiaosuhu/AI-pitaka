@@ -1,5 +1,5 @@
 (()=>{
-const {STAGES,QS,E,PEOPLE}=window.PITAKA;
+const {STAGES,QS,E,PEOPLE,OVERVIEWS=[]}=window.PITAKA;
 const REPO='https://github.com/xiaosuhu/AI-pitaka';
 const ASK=`${REPO}/issues/new?template=propose-question.yml`;
 const SUGGEST=`${REPO}/issues/new?template=suggest-source.yml`;
@@ -19,7 +19,9 @@ const sidx=id=>STAGES.findIndex(s=>s.id===id)+1;
 const byDate=(a,b)=>a.d<b.d?-1:1;
 const persons={};E.forEach(e=>e.who.forEach(w=>(persons[w]=persons[w]||[]).push(e)));
 const plink=w=>`<a href="#${slug(w)}">${esc(w)}</a>`;
-const qlink=q=>`<a class="chip" href="#${q}">${esc(QS[q].id)}</a>`;
+const qlink=q=>`<a class="chip" href="#${q}">${esc(QS[q].short)}</a>`;
+const active=k=>QS[k].status==='active';
+const activeKeys=()=>Object.keys(QS).filter(active);
 const years=[...new Set(E.map(e=>yr(e.d)))].sort();
 const qEntries=k=>E.filter(e=>e.q===k);
 const stageQs=id=>Object.keys(QS).filter(k=>QS[k].stages.includes(id));
@@ -37,10 +39,11 @@ const spark=k=>{const l=qEntries(k);const c=years.map(y=>l.filter(e=>yr(e.d)===y
  return `<span class="spark" aria-hidden="true">${c.map((n,i)=>`<i style="height:${Math.max(n?18:4,n/mx*100)}%;opacity:${n?1:.2};transition-delay:${i*40}ms"></i>`).join('')}</span>`};
 
 const qcard=(k,i=0)=>{const q=QS[k],n=qEntries(k).length;
- return `<a class="qc rv ${q.stub?'stub':''}" href="#${k}" style="--d:${i*70}ms">
+ const up=!active(k);
+ return `<a class="qc rv ${up?'stub':''}" href="#${k}" style="--d:${i*70}ms">
   <span class="tag" title="${esc(q.stages.map(sname).join(', '))}">${q.stages.length>1?'Stages '+q.stages.map(sidx).join(', '):'Stage '+sidx(q.stages[0])+' · '+esc(sname(q.stages[0]))}</span>
   <h3>${esc(q.title)}</h3>
-  <span class="meta"><span>${q.stub?'Placeholder':n+' entries · '+(q.synth?'synthesis drafted':'synthesis to come')}</span>${q.stub?'':spark(k)}</span></a>`};
+  <span class="meta"><span>${up?'Coming soon · collecting sources':n+' entries · '+(q.synth?'synthesis drafted':'synthesis to come')}</span>${up?'':spark(k)}</span></a>`};
 
 const views={};
 
@@ -57,13 +60,14 @@ views.home=()=>{
  <section class="band"><div class="wrap">
   <p class="eyebrow rv">The research lifecycle</p>
   <h2 class="rv">Nine stages, one question at a time</h2>
-  <p class="lede mute rv">Organized by the Human-Centered AI-CI Research Lifecycle. Stages in red already have a question. Pick a stage to see its questions.</p>
+  <p class="lede mute rv">Organized by the Human-Centered AI-CI Research Lifecycle. Every stage has a question. Stages in red are active now; the others are collecting sources. Pick a stage to see its questions.</p>
   <div class="flow"><svg class="wire" viewBox="0 0 1000 12" preserveAspectRatio="none"><line class="track" x1="0" y1="6" x2="1000" y2="6"/><line class="pulse" x1="0" y1="6" x2="1000" y2="6"/></svg>
-  <div class="stages">${STAGES.map((s,i)=>{const n=stageQs(s.id).length;return `<a class="stg rv ${n?'has':''}" style="--d:${i*60}ms" href="#questions/${s.id}"><span class="n">${i+1}</span><span class="nm">${esc(s.n)}</span><span class="ct">${n?n+(n>1?' questions':' question'):'Open'}</span></a>`}).join('')}</div></div>
+  <div class="stages">${STAGES.map((s,i)=>{const ks=stageQs(s.id),n=ks.length,a=ks.filter(active).length;return `<a class="stg rv ${a?'has':''}" style="--d:${i*60}ms" href="#questions/${s.id}"><span class="n">${i+1}</span><span class="nm">${esc(s.n)}</span><span class="ct">${a?'Active':n?'Coming soon':'Open'}</span></a>`}).join('')}</div></div>
  </div></section>
  <section class="band alt"><div class="wrap">
-  <div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px"><div><p class="eyebrow rv">Current questions</p><h2 class="rv" style="margin:0">What we are tracking</h2></div><a class="btn rv" href="#questions">All questions ${arrow}</a></div>
-  <div class="qgrid">${Object.keys(QS).filter(k=>!QS[k].stub).map(qcard).join('')}</div>
+  <div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px"><div><p class="eyebrow rv">Active now</p><h2 class="rv" style="margin:0">Where we are starting</h2></div><a class="btn rv" href="#questions">All questions ${arrow}</a></div>
+  <div class="qgrid">${activeKeys().map(qcard).join('')}</div>
+  <p class="rv" style="margin-top:18px">${Object.keys(QS).length-activeKeys().length} more questions are collecting sources. <a href="#questions">See all questions</a>.</p>
  </div></section>
  <section class="band"><div class="wrap two">
   <div class="rv"><h2>Shared views across questions</h2><p><a href="#timeline"><b>Timeline</b></a>: every entry from every question on one line, filterable by question.</p><p><a href="#people"><b>People</b></a>: who said what, across questions and over time. For example <a href="#${slug('Rich Sutton')}">Rich Sutton</a> or <a href="#${slug('Sara Hooker')}">Sara Hooker</a>.</p></div>
@@ -72,19 +76,19 @@ views.home=()=>{
 };
 
 views.questions=(focus)=>{
- const open=STAGES.filter(s=>!stageQs(s.id).length);
  return `<section class="band"><div class="wrap">
-  <p class="eyebrow">Questions</p><h1>${Object.keys(QS).length} questions, nine stages</h1>
+  <p class="eyebrow">Questions</p><h1>${Object.keys(QS).length} questions, nine stages</h1><p class="chips"><span class="chip b">${activeKeys().length} active</span><span class="chip">${Object.keys(QS).length-activeKeys().length} collecting sources</span></p>
   <p class="lede">Each question is anchored to one or more stages of the research lifecycle and has its own page: a signed synthesis, milestones and sourced entries. Timeline and People draw on all questions at once.</p>
   <div class="btns"><a class="btn p" href="${ASK}" target="_blank" rel="noopener">Propose a question ${arrow}</a><a class="btn" href="${QUEUE}" target="_blank" rel="noopener">See the proposal queue ${arrow}</a></div>
  </div></section>
  <section class="band alt"><div class="wrap">
   ${STAGES.map((s,i)=>{const ks=stageQs(s.id);
-   return `<div class="srow" id="st-${s.id}"><div class="stagehead rv ${ks.length?'has':''}"><span class="n">${i+1}</span><h2 style="margin:0">${esc(s.n)}</h2></div>
+   const ov=OVERVIEWS.filter(o=>o.stages[0]===s.id).map(o=>`<div class="ovw rv"><span class="tag">Editor’s overview · Stages ${o.stages.map(sidx).join(', ')}</span><h3>${esc(o.title)}</h3><p>${esc(o.text)}</p><span class="s mute">${o.pending?'To be written':'Signed '+esc(o.by)}</span></div>`).join('');
+   return `${ov}<div class="srow" id="st-${s.id}"><div class="stagehead rv ${ks.length?'has':''}"><span class="n">${i+1}</span><h2 style="margin:0">${esc(s.n)}</h2></div>
    <div class="qgrid">${ks.map(qcard).join('')}${!ks.length?`<a class="qc open rv" href="${ASK}" target="_blank" rel="noopener"><span class="tag">Open slot</span><span>No question yet for this stage. Propose one ${arrow}</span></a>`:''}</div></div>`}).join('')}
  </div></section>
  <section class="band"><div class="wrap faq">
-  <div class="rv"><h3>How many questions will there be?</h3><p>There is no fixed cap. The plan is a small, curated set: roughly one main question per lifecycle stage, so about nine to a dozen, plus a few that cut across stages. ${open.length} of nine stages are still open.</p></div>
+  <div class="rv"><h3>How many questions will there be?</h3><p>There is no fixed cap. Every stage has at least one question, some have two. A few are active at a time; the rest collect sources until they are ready. New questions come from reader proposals.</p></div>
   <div class="rv" style="--d:.08s"><h3>Can readers submit questions?</h3><p>Yes. Anyone with a GitHub account can <a href="${ASK}" target="_blank" rel="noopener">propose a question</a>. Proposals are public issues in a queue; the editor decides which ones become question pages.</p></div>
   <div class="rv" style="--d:.16s"><h3>Are Timeline and People per question?</h3><p>No. They are shared across all questions. Use the question filter on the <a href="#timeline">Timeline</a> to narrow it down; a person’s page shows every question they appear under.</p></div>
  </div></section>`;
@@ -96,7 +100,7 @@ const qview=k=>()=>{
  const syn=q.synth?`<div class="syn rv"><div class="sig"><span>Editor’s synthesis · signed ${esc(q.synth.by)}</span><span>${esc(fmt(q.synth.date))}${q.synth.draft?' · draft':''}</span></div><ul>${q.synth.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`
   :`<div class="syn pending rv"><div class="sig"><span>Editor’s synthesis</span><span>To be written</span></div><p>A signed synthesis by the editor will go here. Open questions so far:</p><ul>${q.open.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`;
  return `<section class="band"><div class="wrap">
- <p class="crumb"><a href="#questions">Questions</a> / ${esc(q.id)}</p>
+ <p class="crumb"><a href="#questions">Questions</a> / ${esc(q.short)}${active(k)?'':' · <b>Coming soon</b>'}</p>
  <div class="chips">${q.stages.map(s=>`<a class="chip b" href="#questions/${s}">Stage ${sidx(s)} · ${esc(sname(s))}</a>`).join('')}</div>
  <div class="qhead"><div><h1>${esc(q.title)}</h1><p class="lede">${esc(q.intro)}</p>
  ${q.synth?`<h3>Open questions</h3><ul>${q.open.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}</div>${syn}</div>
@@ -104,7 +108,7 @@ const qview=k=>()=>{
  ${ms.length?`<section class="band" style="padding-top:0"><div class="wrap"><h2>Milestones</h2><div class="ms">${ms.map((e,i)=>`<a class="rv" style="--d:${i*60}ms" href="#${e.id}"><div class="y">${yr(e.d)}</div><div class="t">${esc(e.who[0])}${e.who.length>1?' et al.':''}<br>${esc(e.t)}</div></a>`).join('')}</div></div></section>`:''}
  <section class="band alt"><div class="wrap">
  <h2>Entries <span class="mute">${list.length}</span></h2>
- ${list.length?`<div class="tools"><label for="ft" class="s">Source type</label><select id="ft"><option value="">All</option>${types.map(t=>`<option>${esc(t)}</option>`).join('')}</select><input id="fs" type="search" placeholder="Search names or keywords"></div><div id="list">${list.map(card).join('')}</div>`:'<p>No entries yet. Related evidence currently sits under <a href="#q6">General-purpose or domain-specific models?</a>, such as the baseline evaluations in single-cell biology and gene perturbation prediction.</p>'}
+ ${list.length?`<div class="tools"><label for="ft" class="s">Source type</label><select id="ft"><option value="">All</option>${types.map(t=>`<option>${esc(t)}</option>`).join('')}</select><input id="fs" type="search" placeholder="Search names or keywords"></div><div id="list">${list.map(card).join('')}</div>`:`<p>This question is collecting sources; entries will appear here once they have been checked. Know a paper, talk or dataset that belongs here? <a href="${SUGGEST}" target="_blank" rel="noopener">Suggest it</a>.</p>`}
  <p class="s mute" style="margin-top:24px">Know a source that belongs here? <a href="${SUGGEST}" target="_blank" rel="noopener">Suggest it</a>.</p>
  </div></section>`;
 };
@@ -129,7 +133,7 @@ const pview=n=>{
  const others={};list.forEach(e=>e.who.forEach(w=>{if(w!==n)others[w]=1}));
  return `<section class="band"><div class="wrap phead"><div><p class="crumb"><a href="#people">People</a></p><h1>${esc(n)}</h1>
  <p class="lede">${esc(p.bio||'Bio to come.')}</p><p class="mute">${list.length} ${list.length>1?'entries':'entry'} · ${yr(list[0].d)}–${yr(list[list.length-1].d)}</p></div>
- <div><h3>Appears under</h3><div class="bars rv">${byQ.map(([k,c])=>`<div><a href="#${k}" style="flex:0 0 10em">${esc(QS[k].title.split('?')[0].slice(0,40))}…</a><i style="width:${c/mx*40}%"></i>${c}</div>`).join('')}</div>
+ <div><h3>Appears under</h3><div class="bars rv">${byQ.map(([k,c])=>`<div><a href="#${k}" style="flex:0 0 10em">${esc(QS[k].short)}</a><i style="width:${c/mx*40}%"></i>${c}</div>`).join('')}</div>
  ${Object.keys(others).length?`<h3 style="margin-top:18px">Co-authors</h3><p class="s">${Object.keys(others).map(plink).join(', ')}</p>`:''}</div></div></section>
  <section class="band alt"><div class="wrap"><h2>Viewpoints over time</h2>${list.map(card).join('')}</div></section>`;
 };

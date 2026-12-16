@@ -12,7 +12,7 @@ const STAGES=[
  {id:'sharing',n:'Knowledge sharing'}];
 
 const QS={
- q1:{id:'Q1',stages:['framing'],title:'Can AI autonomously generate good scientific ideas?',
+ q1:{id:'Q1',short:'AI research ideas',status:'active',stages:['framing'],title:'Can AI autonomously generate good scientific ideas?',
   intro:'This question started from a conversation with a postdoc: once models are strong enough and tokens are cheap enough, do we still need humans to come up with research ideas? This page collects experimental evidence, counterexamples and theoretical frameworks on AI-generated research ideas.',
   synth:{by:'Frank Hu',date:'2026-12-11',draft:true,pts:[
    'Generating ideas has become cheap, and the ideas can be novel. Taste, problem selection and verification remain scarce.',
@@ -21,17 +21,38 @@ const QS={
    'Most human research also sits in the first two kinds. So “AI can replace most idea generation” and “AI cannot do the kind that matters most” can both be true.',
    'Brute-force generation plus filtering works only where verification is cheap (mathematics, code). In empirical science, verification takes experiments and time.']},
   open:['Can a transformational idea be recognized in advance, or only in hindsight?','Are there counterexamples where AI contributed to a transformational discovery?','Can tacit knowledge about why something has not been done (failed attempts, equipment limits) be structured and given to a model?']},
- q34:{id:'Q3 & Q4',stages:['compute'],title:'Does compute decide everything? The bitter lesson and the hardware lottery',
+ q34:{id:'Q3 & Q4',short:'Compute and the bitter lesson',status:'active',stages:['compute'],title:'Does compute decide everything? The bitter lesson and the hardware lottery',
   intro:'Sutton’s bitter lesson holds that general methods that scale with computation eventually beat methods built on human knowledge and domain design. Hooker’s hardware lottery adds that behind “compute wins” is the question of which compute: whether a research direction succeeds depends heavily on whether it happens to fit the hardware of the day. The two are read together here.',
   synth:null,
   open:['Does the bitter lesson hold in scientific fields where data is scarce and verification is expensive?','How much of the Transformer’s success comes from its fit to GPUs?','Sutton now stresses continual learning from experience. Does that conflict with the current LLM path?','What do the two views mean for university researchers without large compute budgets?']},
- q6:{id:'Q6',stages:['baseline','advanced'],title:'General-purpose or domain-specific models?',
+ q6:{id:'Q6',short:'General vs domain models',status:'active',stages:['baseline'],title:'General-purpose or domain-specific models?',
   intro:'Should scientific analysis use ever-stronger general-purpose models, or models trained for a specific domain (medical imaging, proteins, single-cell data)? This page also includes evaluations where domain foundation models fall short of simple baselines, which matters most for the baseline analysis stage.',
   synth:null,
   open:['Under what conditions do domain models still win (data privacy, proprietary modalities, validation requirements)?','Is the gap between foundation models and simple baselines in single-cell biology temporary or structural?','What does this mean for the model-selection advice MIDAS gives researchers?']},
- q5:{id:'Q5',stages:['baseline','advanced','custom'],title:'AI’s real effect in experiments and data analysis',
-  intro:'The umbrella question across the analysis stages: setting aside demos and leaderboards, what has AI actually changed in real experiments and data analysis? This is a placeholder for now; related evidence currently sits under Q6.',
-  synth:null,stub:true,open:['What should count as the measure: time saved, new findings, or error rates?','The gap between leaderboards and real research tasks (the earlier “leaderboard illusion” question could fold in here).']}
+ 'lit-review':{short:'AI literature and data search',status:'upcoming',stages:['access'],title:'Can AI agents reliably find the literature and data a study needs?',
+  intro:'AI research assistants and agents now promise to run literature searches, screen papers for systematic reviews and locate usable datasets. This page will collect evaluations of how complete, accurate and reproducible those searches are compared with trained reviewers and librarians.',
+  synth:null,open:['How does recall compare with a librarian-designed search for a systematic review?','Can AI screening be documented well enough to meet reporting standards such as PRISMA?','Does AI help find usable data, or mainly papers about data?']},
+ 'ai-pollution':{short:'AI-generated content in the record',status:'upcoming',stages:['access'],title:'Will AI-generated content pollute the shared pool of literature and data?',
+  intro:'As more text, images and data are produced with AI, some of it ends up in papers, repositories and training sets. This page will collect evidence on how much AI-generated or fabricated material is entering the scholarly record and what that means for researchers who rely on it.',
+  synth:null,open:['How much AI-generated text is already in published papers and peer reviews?','What happens when models are trained on the output of earlier models?','Which detection or provenance methods hold up in practice?']},
+ 'data-cleaning':{short:'AI for data cleaning and annotation',status:'upcoming',stages:['prep'],title:'How reliable is AI for data cleaning and annotation?',
+  intro:'Large language models are increasingly used to clean records, code open-ended responses and label data that human annotators used to handle. This page will collect head-to-head comparisons with human coders and the conditions under which AI labels can be trusted.',
+  synth:null,open:['When do LLM labels match trained human coders, and when do they drift?','How should AI-assisted annotation be validated and reported?','Do errors from AI labeling bias downstream estimates?']},
+ 'synthetic-data':{short:'Synthetic data',status:'upcoming',stages:['prep'],title:'Can synthetic data substitute for real data?',
+  intro:'Synthetic data, from simulated survey respondents to generated medical images, is proposed as a way around scarce, sensitive or expensive data. This page will collect evidence on when synthetic data reproduces the findings of real data and when it misleads.',
+  synth:null,open:['Do LLM “silicon samples” reproduce the variance of real populations, or only their averages?','Does synthetic data protect privacy in practice?','When is synthetic data useful for augmentation but not for inference?']},
+ 'analysis-agents':{short:'AI agents doing analysis',status:'upcoming',stages:['advanced'],title:'Can AI agents carry out a data analysis end to end?',
+  intro:'Agents that write and run code can now take a dataset and a question and return results. This page will collect evaluations of whether those analyses are correct, robust and defensible, and how they compare with analyses by experienced researchers.',
+  synth:null,open:['How often do agent analyses contain silent errors?','Do agents make questionable analytic choices easier, for example trying many specifications until one is significant?','What level of human oversight is enough?']},
+ 'research-software':{short:'AI coding and research software',status:'upcoming',stages:['custom'],title:'Does AI coding make research software more reliable or more fragile?',
+  intro:'AI coding assistants speed up writing scientific software and pipelines. This page will collect evidence on what that does to correctness, testing, maintainability and the skills of the people who maintain the code.',
+  synth:null,open:['Does AI-written research code contain more or fewer bugs than human-written code?','Who understands and maintains code that nobody fully wrote?','Does faster coding change which methods researchers attempt?']},
+ 'verify-at-scale':{short:'AI checking evidence and reproducibility',status:'upcoming',stages:['outputs'],title:'Can AI verify papers’ evidence and reproducibility at scale?',
+  intro:'Checking whether a paper’s claims follow from its data and whether its results reproduce has always been slow and manual. This page will collect attempts to use AI to check statistics, code, data and citations across many papers, including the approach of the SATYA audit.',
+  synth:null,open:['Which checks can AI do reliably today: statistics, citations, image integrity, code execution?','What do false positives cost the researchers who are flagged?','Can automated checks be gamed once they are known?']},
+ 'peer-review':{short:'AI in peer review and publishing',status:'upcoming',stages:['sharing'],title:'How is AI changing peer review and scholarly publishing?',
+  intro:'Reviewers, editors and authors are all using AI, sometimes openly and sometimes not. This page will collect evidence on how widespread that use is, what it does to the quality of review and publication, and how journals and funders are responding.',
+  synth:null,open:['How common is AI-written peer review, and is it worse?','Are publishers’ AI policies enforceable?','Could AI reviewers relieve the reviewer shortage without lowering standards?']}
 };
 
 const E=[
@@ -182,5 +203,8 @@ const PEOPLE={
  'Sara Hooker':{bio:'Machine-learning researcher who coined “the hardware lottery”; formerly at Google Brain and head of Cohere For AI.'},
  'Margaret Boden':{bio:'Cognitive scientist and research professor at the University of Sussex, known for her work on creativity and artificial intelligence.'}
 };
-return {STAGES,QS,E,PEOPLE};
+const OVERVIEWS=[
+ {stages:['baseline','advanced','custom'],title:'AI’s real effect in experiments and data analysis',
+  text:'An editor’s overview across the analysis stages: setting aside demos and leaderboards, what has AI actually changed in real experiments and data analysis? To be written once the questions for stages 5 to 7 have entries.',by:'Frank Hu',pending:true}];
+return {STAGES,QS,E,PEOPLE,OVERVIEWS};
 })();
