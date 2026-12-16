@@ -181,7 +181,13 @@ views.about=()=>`<section class="band"><div class="wrap"><p class="eyebrow">Abou
   <div class="way rv" style="--d:.08s"><span class="num">02</span><h3>Organized by the research lifecycle</h3><p>Questions are anchored to the nine stages of the Human-Centered AI-CI Research Lifecycle, from problem framing to knowledge sharing, so researchers can find what bears on their own work.</p></div>
   <div class="way rv" style="--d:.16s"><span class="num">03</span><h3>Judgment kept separate</h3><p>The editor’s own reading of the evidence appears only in a signed synthesis at the top of each question page. Entries not yet checked against the original source are marked “Unverified”.</p></div>
  </div></section>
- <section class="band"><div class="wrap two">
+ <section class="band"><div class="wrap">
+  <p class="eyebrow rv">Where it fits</p><h2 class="rv">Part of a larger research-integrity effort</h2>
+  <div class="two" style="margin-top:18px">
+   <div class="way rv"><h3>The Human-Centered AI-CI Research Lifecycle handbook</h3><p>The handbook lays out nine stages of computationally intensive research, from problem framing to knowledge sharing, and how to do each one well. AI Pitaka borrows those stages as its map: every question is anchored to a stage, so a researcher reading the handbook can see what the evidence says about how AI is changing that part of the work.</p></div>
+   <div class="way rv" style="--d:.08s"><h3>The SATYA audit</h3><p>SATYA audits research for integrity: whether claims are supported by the evidence behind them. AI Pitaka applies the same discipline to the public conversation about AI in science. Each claim is traced to its source, its scope and limits are recorded, and entries stay marked “Unverified” until checked.</p></div>
+  </div></div></section>
+ <section class="band alt"><div class="wrap two">
   <div class="rv"><h2>Editor</h2><p><b>Frank Hu</b> edits AI Pitaka, selects the questions, writes the paraphrases and signs the syntheses. Readers can <a href="${ASK}" target="_blank" rel="noopener">propose questions</a> and <a href="${SUGGEST}" target="_blank" rel="noopener">suggest sources</a>; every proposal is a public GitHub issue.</p>
   <h2 style="margin-top:28px">The name</h2><p><i>Pitaka</i> is the Pali word for “basket”, used for the three baskets that hold the early Buddhist texts. This is a basket of sourced viewpoints on AI and science.</p></div>
   <div class="rv" style="--d:.08s"><h2>Reuse and corrections</h2><p>Content is shared under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>: reuse it with credit. The site’s code is MIT licensed and <a href="${REPO}" target="_blank" rel="noopener">on GitHub</a>.</p><p>Found an error? <a href="${REPO}/issues/new" target="_blank" rel="noopener">Open an issue</a> and it will be corrected with a note.</p>

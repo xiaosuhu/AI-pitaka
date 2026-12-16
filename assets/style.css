@@ -179,7 +179,9 @@ footer a:hover{color:var(--brick)}
 .fgrid ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .fbrand{font-size:22px;font-weight:700;color:var(--bg);display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .fbrand svg{width:28px;height:28px}
-.partner{display:inline-flex;align-items:center;gap:10px;border:1px solid color-mix(in srgb,var(--bg) 30%,transparent);padding:8px 12px;margin-top:6px}
+.partner{display:inline-block;background:#fff;padding:12px 16px;margin-top:8px;transition:transform .25s var(--ease)}
+.partner:hover{transform:translateY(-2px)}
+.partner img{display:block;width:min(300px,100%);height:auto}
 .fbase{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent);margin-top:32px;padding-top:16px;font-size:13px}
 @media(max-width:860px){.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fgrid>div:first-child{grid-column:1/-1}}
 /* reveal */
