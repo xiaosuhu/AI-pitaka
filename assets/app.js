@@ -112,7 +112,7 @@ Object.keys(QS).forEach(k=>views[k]=qview(k));
 
 views.timeline=()=>`<section class="band"><div class="wrap"><p class="eyebrow">Shared across all questions</p><h1>Timeline</h1><p class="lede">All ${E.length} entries by date. Solid red dots are milestones.</p>
  <div class="tools"><label for="tq" class="s">Question</label><select id="tq"><option value="">All questions</option>${Object.entries(QS).filter(([k])=>qEntries(k).length).map(([k,q])=>`<option value="${k}">${esc(q.title)}</option>`).join('')}</select></div>
- <div class="tl" id="tl"><div class="line"><i></i></div>${years.map(y=>`<div class="yr">${y}</div>`+E.filter(e=>yr(e.d)===y).sort(byDate).map(e=>`<div class="ti ${e.m?'m':''} rv" data-q="${e.q}"><div class="meta">${fmt(e.d)} · ${esc(e.type)} · <a class="q" href="#${e.q}">${esc(QS[e.q].title)}</a>${e.ok?'':' · <span class="badge un">Unverified</span>'}</div><div><a href="#${e.id}"><b>${esc(e.t)}</b></a></div><div class="s">${e.who.map(plink).join(', ')}</div></div>`).join('')).join('')}</div>
+ <div class="tl" id="tl"><div class="line"><i></i></div>${years.map(y=>`<section class="yg"><div class="yr">${y}</div>`+E.filter(e=>yr(e.d)===y).sort(byDate).map(e=>`<div class="ti ${e.m?'m':''} rv" data-q="${e.q}"><div class="meta">${fmt(e.d)} · ${esc(e.type)} · <a class="q" href="#${e.q}">${esc(QS[e.q].title)}</a>${e.ok?'':' · <span class="badge un">Unverified</span>'}</div><div><a href="#${e.id}"><b>${esc(e.t)}</b></a></div><div class="s">${e.who.map(plink).join(', ')}</div></div>`).join('')+'</section>').join('')}</div>
  </div></section>`;
 
 views.people=()=>{
@@ -174,6 +174,20 @@ views.contribute=()=>`<section class="band"><div class="wrap"><p class="eyebrow"
  <div><div class="tools"><button id="cp" type="button">Copy template</button><span id="cpm" class="s mute" aria-live="polite"></span></div><pre id="yaml">${esc(YAML)}</pre><p class="s">See how it renders: <a href="#si-2025">this entry</a>.</p></div>
  </div></section>`;
 views.template=views.contribute;
+views.about=()=>`<section class="band"><div class="wrap"><p class="eyebrow">About</p><h1>About AI Pitaka</h1>
+ <p class="lede">AI Pitaka is a curated evidence base on one question: how is AI actually changing scientific research? It collects what researchers, labs and commentators have said, with the evidence behind each claim, and organizes it by the stage of research it concerns.</p></div></section>
+ <section class="band alt"><div class="wrap ways">
+  <div class="way rv"><span class="num">01</span><h3>Claims, not headlines</h3><p>Each entry records who said what, when, where, with what kind of evidence, and under what conditions it holds. Sources are paraphrased objectively and carry no support or oppose labels.</p></div>
+  <div class="way rv" style="--d:.08s"><span class="num">02</span><h3>Organized by the research lifecycle</h3><p>Questions are anchored to the nine stages of the Human-Centered AI-CI Research Lifecycle, from problem framing to knowledge sharing, so researchers can find what bears on their own work.</p></div>
+  <div class="way rv" style="--d:.16s"><span class="num">03</span><h3>Judgment kept separate</h3><p>The editor’s own reading of the evidence appears only in a signed synthesis at the top of each question page. Entries not yet checked against the original source are marked “Unverified”.</p></div>
+ </div></section>
+ <section class="band"><div class="wrap two">
+  <div class="rv"><h2>Editor</h2><p><b>Frank Hu</b> edits AI Pitaka, selects the questions, writes the paraphrases and signs the syntheses. Readers can <a href="${ASK}" target="_blank" rel="noopener">propose questions</a> and <a href="${SUGGEST}" target="_blank" rel="noopener">suggest sources</a>; every proposal is a public GitHub issue.</p>
+  <h2 style="margin-top:28px">The name</h2><p><i>Pitaka</i> is the Pali word for “basket”, used for the three baskets that hold the early Buddhist texts. This is a basket of sourced viewpoints on AI and science.</p></div>
+  <div class="rv" style="--d:.08s"><h2>Reuse and corrections</h2><p>Content is shared under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>: reuse it with credit. The site’s code is MIT licensed and <a href="${REPO}" target="_blank" rel="noopener">on GitHub</a>.</p><p>Found an error? <a href="${REPO}/issues/new" target="_blank" rel="noopener">Open an issue</a> and it will be corrected with a note.</p>
+  <p class="mute s">Views expressed on this site are the editor’s own and do not represent the University of Michigan or MIDAS.</p></div>
+ </div></section>`;
+
 
 /* ---------- motion ---------- */
 let io;
@@ -242,7 +256,7 @@ const bind=()=>{
  const ft=$('#ft'),fs=$('#fs');
  if(ft){const f=()=>{const t=ft.value,s=fs.value.trim().toLowerCase();$$('#list .ent').forEach(el=>{const e=E.find(x=>x.id===el.id);const okT=!t||e.type===t;const okS=!s||(e.t+' '+e.who.join(' ')+' '+e.c+' '+e.aff).toLowerCase().includes(s);el.hidden=!(okT&&okS)})};ft.onchange=f;fs.oninput=f}
  const tq=$('#tq');
- if(tq)tq.onchange=()=>{$$('#tl .ti').forEach(el=>el.hidden=!!tq.value&&el.dataset.q!==tq.value);$$('#tl .yr').forEach(y=>{let n=y.nextElementSibling,any=false;while(n&&!n.classList.contains('yr')){if(!n.hidden)any=true;n=n.nextElementSibling}y.hidden=!any});tlLine()};
+ if(tq)tq.onchange=()=>{$$('#tl .ti').forEach(el=>el.hidden=!!tq.value&&el.dataset.q!==tq.value);$$('#tl .yg').forEach(g=>g.hidden=![...g.querySelectorAll('.ti')].some(t=>!t.hidden));tlLine()};
  const pf=$('#pf');
  if(pf)pf.oninput=()=>{const s=pf.value.trim().toLowerCase();$$('.ppl a').forEach(a=>a.hidden=!!s&&!a.textContent.toLowerCase().includes(s))};
  const cp=$('#cp');

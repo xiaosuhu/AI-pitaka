@@ -22,3 +22,9 @@ To preview locally, open `index.html` in a browser, or run `python3 -m http.serv
 ## Contributing
 
 Readers propose questions and suggest sources through GitHub issue forms (`.github/ISSUE_TEMPLATE/`). Proposals carry the `question-proposal` label and form the queue the editor curates.
+
+After adding entries, run `node tools/build-feed.js` to refresh the RSS feed (`feed.xml`).
+
+## License
+
+Code: MIT (see `LICENSE`). Content: CC BY 4.0.

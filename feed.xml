@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>AI Pitaka</title>
+  <link>https://xiaosuhu.github.io/AI-pitaka/</link>
+  <description>Sourced viewpoints on how AI is changing scientific research.</description>
+  <language>en</language>
+  <item>
+    <title>Richard Sutton – Father of RL thinks LLMs are a dead end</title>
+    <link>https://xiaosuhu.github.io/AI-pitaka/#sutton-2025</link>
+    <guid isPermaLink="false">ai-pitaka-sutton-2025</guid>
+    <category>Does compute decide everything? The bitter lesson and the hardware lottery</category>
+    <pubDate>Fri, 26 Sep 2025 00:00:00 GMT</pubDate>
+    <description>Rich Sutton: Sutton argues that LLMs imitate what people say rather than learning which actions achieve goals, and that without goals or ground truth they cannot learn from consequences. By the logic of the bitter lesson, he expects systems that learn from experience to eventually surpass LLMs that depend on human knowledge.</description>
+  </item>
+  <item>
+    <title>Deep-learning-based gene perturbation effect prediction does not yet outperform simple linear baselines</title>
+    <link>https://xiaosuhu.github.io/AI-pitaka/#ahlmann-2025</link>
+    <guid isPermaLink="false">ai-pitaka-ahlmann-2025</guid>
+    <category>General-purpose or domain-specific models?</category>
+    <pubDate>Mon, 04 Aug 2025 00:00:00 GMT</pubDate>
+    <description>Constantin Ahlmann-Eltze, Wolfgang Huber, Simon Anders: In predicting expression changes after single and double gene perturbations, none of five foundation models and two other deep-learning models beat deliberately simple baselines such as “no change,” additive and linear models. The authors conclude that generalizable prediction “is still elusive.”</description>
+  </item>
+  <item>
+    <title>The Ideation–Execution Gap: Execution Outcomes of LLM-Generated versus Human Research Ideas</title>
+    <link>https://xiaosuhu.github.io/AI-pitaka/#si-2025</link>
+    <guid isPermaLink="false">ai-pitaka-si-2025</guid>
+    <category>Can AI autonomously generate good scientific ideas?</category>
+    <pubDate>Wed, 25 Jun 2025 00:00:00 GMT</pubDate>
+    <description>Chenglei Si, Tatsunori Hashimoto, Diyi Yang: Ideas from the 2024 study were randomly assigned to researchers, who executed them and wrote short papers. After execution, LLM ideas dropped significantly more than human ideas on novelty, excitement, effectiveness and overall score (p&lt;0.05), and the ranking flipped on several metrics.</description>
+  </item>
+  <item>
+    <title>AlphaEvolve: A Gemini-powered coding agent for designing advanced algorithms</title>
+    <link>https://xiaosuhu.github.io/AI-pitaka/#alphaevolve-2025</link>
+    <guid isPermaLink="false">ai-pitaka-alphaevolve-2025</guid>
+    <category>Can AI autonomously generate good scientific ideas?</category>
+    <pubDate>Wed, 14 May 2025 00:00:00 GMT</pubDate>
+    <description>Google DeepMind: Extends the FunSearch approach to evolutionary search over whole codebases. Reports new results such as multiplying 4×4 complex matrices with 48 scalar multiplications, and practical gains in data-center scheduling.</description>
+  </item>
+  <item>
+    <title>Assessing the limits of zero-shot foundation models in single-cell biology</title>
+    <link>https://xiaosuhu.github.io/AI-pitaka/#kedzierska-2025</link>
+    <guid isPermaLink="false">ai-pitaka-kedzierska-2025</guid>
+    <category>General-purpose or domain-specific models?</category>
+    <pubDate>Tue, 01 Apr 2025 00:00:00 GMT</pubDate>
+    <description>Kasia Kedzierska, Lorin Crawford, Ava Amini, Alex Lu: In zero-shot settings, the single-cell foundation models scGPT and Geneformer often did worse at cell-type clustering and batch integration than simple or established methods such as highly variable genes, scVI and Harmony.</description>
+  </item>
+  <item>
+    <title>Welcome to the Era of Experience</title>
+    <link>https://xiaosuhu.github.io/AI-pitaka/#experience-2025</link>
+    <guid isPermaLink="false">ai-pitaka-experience-2025</guid>
+    <category>Does compute decide everything? The bitter lesson and the hardware lottery</category>
+    <pubDate>Tue, 01 Apr 2025 00:00:00 GMT</pubDate>
+    <description>David Silver, Rich Sutton: Argues that the era of imitating human data is reaching its limits, and that AI will next learn mainly from its own experience interacting with the world, with rewards grounded in real signals from the environment. [Unverified]</description>
+  </item>
+  <item>
+    <title>Towards an AI co-scientist</title>
+    <link>https://xiaosuhu.github.io/AI-pitaka/#coscientist-2025</link>
+    <guid isPermaLink="false">ai-pitaka-coscientist-2025</guid>
+    <category>Can AI autonomously generate good scientific ideas?</category>
+    <pubDate>Wed, 19 Feb 2025 00:00:00 GMT</pubDate>
+    <description>Juraj Gottweis, Vivek Natarajan: A multi-agent system built on Gemini 2.0 that proposes hypotheses through generation, debate and evolution. In cases such as drug repurposing for acute myeloid leukemia, some hypotheses were supported by experiments in partner labs.</description>
+  </item>
+  <item>
+    <title>All That Glitters is Not Novel: Plagiarism in AI Generated Research</title>
+    <link>https://xiaosuhu.github.io/AI-pitaka/#gupta-2025</link>
+    <guid isPermaLink="false">ai-pitaka-gupta-2025</guid>
+    <category>Can AI autonomously generate good scientific ideas?</category>
+    <pubDate>Sat, 01 Feb 2025 00:00:00 GMT</pubDate>
+    <description>Tarun Gupta, Danish Pruthi: Experts compared LLM-generated research proposals against prior work and found that a substantial share (about a quarter) paraphrased or borrowed heavily from existing work without credit, in ways automated plagiarism checkers rarely catch. [Unverified]</description>
+  </item>
+  <item>
+    <title>DeepSeek-V3 Technical Report</title>
+    <link>https://xiaosuhu.github.io/AI-pitaka/#deepseek-2024</link>
+    <guid isPermaLink="false">ai-pitaka-deepseek-2024</guid>
+    <category>Does compute decide everything? The bitter lesson and the hardware lottery</category>
+    <pubDate>Fri, 27 Dec 2024 00:00:00 GMT</pubDate>
+    <description>DeepSeek-AI: A 671B-parameter mixture-of-experts model whose full training is reported at about 2.788 million H800 GPU hours. Much of the report covers co-design for constrained hardware, such as FP8 training and overlapping communication with computation.</description>
+  </item>
+  <item>
+    <title>Can LLMs Generate Novel Research Ideas? A Large-Scale Human Study with 100+ NLP Researchers</title>
+    <link>https://xiaosuhu.github.io/AI-pitaka/#si-2024</link>
+    <guid isPermaLink="false">ai-pitaka-si-2024</guid>
+    <category>Can AI autonomously generate good scientific ideas?</category>
+    <pubDate>Fri, 06 Sep 2024 00:00:00 GMT</pubDate>
+    <description>Chenglei Si, Diyi Yang, Tatsunori Hashimoto: In blinded expert review, LLM-generated research ideas were rated significantly more novel than ideas from human experts (p&lt;0.05) and slightly less feasible. The authors also report that ideas repeat heavily when generated at scale, and that LLM self-evaluation is unreliable.</description>
+  </item>
+  <item>
+    <title>The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery</title>
+    <link>https://xiaosuhu.github.io/AI-pitaka/#sakana-2024</link>
+    <guid isPermaLink="false">ai-pitaka-sakana-2024</guid>
+    <category>Can AI autonomously generate good scientific ideas?</category>
+    <pubDate>Mon, 12 Aug 2024 00:00:00 GMT</pubDate>
+    <description>Chris Lu, Cong Lu, Robert Tjarko Lange, Jeff Clune, David Ha: Demonstrates a full pipeline from proposing ideas, writing code and running experiments to writing papers and automated review, at about US$15 per paper.</description>
+  </item>
+  <item>
+    <title>On the Limitations of Compute Thresholds as a Governance Strategy</title>
+    <link>https://xiaosuhu.github.io/AI-pitaka/#hooker-2024</link>
+    <guid isPermaLink="false">ai-pitaka-hooker-2024</guid>
+    <category>Does compute decide everything? The bitter lesson and the hardware lottery</category>
+    <pubDate>Mon, 08 Jul 2024 00:00:00 GMT</pubDate>
+    <description>Sara Hooker: Argues that the relationship between compute and performance is becoming less predictable: smaller models often catch up with larger ones through better data, distillation and training techniques, so regulating models by training-compute thresholds is unreliable.</description>
+  </item>
+  <item>
+    <title>Accurate structure prediction of biomolecular interactions with AlphaFold 3</title>
+    <link>https://xiaosuhu.github.io/AI-pitaka/#af3-2024</link>
+    <guid isPermaLink="false">ai-pitaka-af3-2024</guid>
+    <category>General-purpose or domain-specific models?</category>
+    <pubDate>Wed, 08 May 2024 00:00:00 GMT</pubDate>
+    <description>Josh Abramson, John Jumper: A single diffusion-based model predicts structures of complexes of proteins with nucleic acids, small molecules and ions, and outperforms specialized tools on tasks such as protein–ligand docking.</description>
+  </item>
+  <item>
+    <title>Segment anything in medical images (MedSAM)</title>
+    <link>https://xiaosuhu.github.io/AI-pitaka/#medsam-2024</link>
+    <guid isPermaLink="false">ai-pitaka-medsam-2024</guid>
+    <category>General-purpose or domain-specific models?</category>
+    <pubDate>Mon, 22 Jan 2024 00:00:00 GMT</pubDate>
+    <description>Jun Ma, Bo Wang: Fine-tunes the general segmentation model SAM on about 1.57 million medical image–mask pairs. Across many modalities and tasks it clearly outperforms the original SAM and matches or beats specialist models such as U-Net.</description>
+  </item>
+  <item>
+    <title>Mathematical discoveries from program search with large language models (FunSearch)</title>
+    <link>https://xiaosuhu.github.io/AI-pitaka/#funsearch-2023</link>
+    <guid isPermaLink="false">ai-pitaka-funsearch-2023</guid>
+    <category>Can AI autonomously generate good scientific ideas?</category>
+    <pubDate>Thu, 14 Dec 2023 00:00:00 GMT</pubDate>
+    <description>Bernardino Romera-Paredes, Pushmeet Kohli: Puts an LLM and an automated evaluator in an evolutionary search loop that generates programs rather than answers. It found larger cap set constructions than previously known and improved bin-packing heuristics.</description>
+  </item>
+  <item>
+    <title>Can Generalist Foundation Models Outcompete Special-Purpose Tuning? Case Study in Medicine</title>
+    <link>https://xiaosuhu.github.io/AI-pitaka/#medprompt-2023</link>
+    <guid isPermaLink="false">ai-pitaka-medprompt-2023</guid>
+    <category>General-purpose or domain-specific models?</category>
+    <pubDate>Tue, 28 Nov 2023 00:00:00 GMT</pubDate>
+    <description>Harsha Nori, Eric Horvitz: With no medical fine-tuning, a prompting strategy alone (Medprompt) brought GPT-4 to 90.2% on MedQA, surpassing the specially tuned Med-PaLM 2 on several medical benchmarks.</description>
+  </item>
+  <item>
+    <title>Understanding the Effects of RLHF on LLM Generalisation and Diversity</title>
+    <link>https://xiaosuhu.github.io/AI-pitaka/#kirk-2023</link>
+    <guid isPermaLink="false">ai-pitaka-kirk-2023</guid>
+    <category>Can AI autonomously generate good scientific ideas?</category>
+    <pubDate>Tue, 10 Oct 2023 00:00:00 GMT</pubDate>
+    <description>Robert Kirk, Edward Grefenstette, Roberta Raileanu: Compared with supervised fine-tuning, RLHF improves out-of-distribution generalization but substantially reduces output diversity. The authors describe this as a trade-off between generalization and diversity.</description>
+  </item>
+  <item>
+    <title>Does Writing with Language Models Reduce Content Diversity?</title>
+    <link>https://xiaosuhu.github.io/AI-pitaka/#padmakumar-2023</link>
+    <guid isPermaLink="false">ai-pitaka-padmakumar-2023</guid>
+    <category>Can AI autonomously generate good scientific ideas?</category>
+    <pubDate>Mon, 11 Sep 2023 00:00:00 GMT</pubDate>
+    <description>Vishakh Padmakumar, He He: When users wrote argumentative essays with help from a feedback-tuned model (InstructGPT), essays by different authors became more similar to each other. With the base GPT-3 model the homogenization was not significant.</description>
+  </item>
+  <item>
+    <title>Large language models encode clinical knowledge (Med-PaLM)</title>
+    <link>https://xiaosuhu.github.io/AI-pitaka/#medpalm-2023</link>
+    <guid isPermaLink="false">ai-pitaka-medpalm-2023</guid>
+    <category>General-purpose or domain-specific models?</category>
+    <pubDate>Wed, 12 Jul 2023 00:00:00 GMT</pubDate>
+    <description>Karan Singhal, Vivek Natarajan: The general model Flan-PaLM reached 67.6% on MedQA. Med-PaLM, adapted with medical instruction prompt tuning, improved markedly in clinician evaluations but still fell short of clinicians on several dimensions.</description>
+  </item>
+  <item>
+    <title>Are Emergent Abilities of Large Language Models a Mirage?</title>
+    <link>https://xiaosuhu.github.io/AI-pitaka/#schaeffer-2023</link>
+    <guid isPermaLink="false">ai-pitaka-schaeffer-2023</guid>
+    <category>Can AI autonomously generate good scientific ideas?</category>
+    <pubDate>Fri, 28 Apr 2023 00:00:00 GMT</pubDate>
+    <description>Rylan Schaeffer, Brando Miranda, Sanmi Koyejo: The authors argue that many reported “emergent” jumps in ability come from the researcher’s choice of nonlinear or discontinuous metrics. With continuous metrics, performance improves roughly smoothly with scale.</description>
+  </item>
+  <item>
+    <title>Foundation models for generalist medical artificial intelligence</title>
+    <link>https://xiaosuhu.github.io/AI-pitaka/#moor-2023</link>
+    <guid isPermaLink="false">ai-pitaka-moor-2023</guid>
+    <category>General-purpose or domain-specific models?</category>
+    <pubDate>Wed, 12 Apr 2023 00:00:00 GMT</pubDate>
+    <description>Michael Moor, Eric Topol, Pranav Rajpurkar: Proposes “generalist medical AI” (GMAI): one model that handles imaging, records, genomics and other modalities and adapts to new tasks with few or no examples, replacing many single-task models. Also discusses the difficulty of validation and regulation.</description>
+  </item>
+  <item>
+    <title>BloombergGPT: A Large Language Model for Finance</title>
+    <link>https://xiaosuhu.github.io/AI-pitaka/#bloomberg-2023</link>
+    <guid isPermaLink="false">ai-pitaka-bloomberg-2023</guid>
+    <category>General-purpose or domain-specific models?</category>
+    <pubDate>Thu, 30 Mar 2023 00:00:00 GMT</pubDate>
+    <description>Shijie Wu, Gideon Mann: A 50-billion-parameter model trained on roughly half financial and half general data clearly outperformed open general models of similar size on financial tasks, while matching them on general tasks.</description>
+  </item>
+  <item>
+    <title>Evolutionary-scale prediction of atomic-level protein structure with a language model</title>
+    <link>https://xiaosuhu.github.io/AI-pitaka/#esm-2023</link>
+    <guid isPermaLink="false">ai-pitaka-esm-2023</guid>
+    <category>General-purpose or domain-specific models?</category>
+    <pubDate>Fri, 17 Mar 2023 00:00:00 GMT</pubDate>
+    <description>Zeming Lin, Alexander Rives: Scales a protein language model to 15 billion parameters and predicts structure from a single sequence (ESMFold), more than an order of magnitude faster than AlphaFold2 with somewhat lower accuracy, and uses it to predict over 600 million metagenomic protein structures.</description>
+  </item>
+  <item>
+    <title>FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness</title>
+    <link>https://xiaosuhu.github.io/AI-pitaka/#flash-2022</link>
+    <guid isPermaLink="false">ai-pitaka-flash-2022</guid>
+    <category>Does compute decide everything? The bitter lesson and the hardware lottery</category>
+    <pubDate>Fri, 27 May 2022 00:00:00 GMT</pubDate>
+    <description>Tri Dao, Christopher Ré: Without changing the mathematical result of attention, reorganizes the computation around the GPU memory hierarchy, making it much faster and lighter on memory and enabling longer contexts.</description>
+  </item>
+  <item>
+    <title>Training Compute-Optimal Large Language Models (Chinchilla)</title>
+    <link>https://xiaosuhu.github.io/AI-pitaka/#chinchilla-2022</link>
+    <guid isPermaLink="false">ai-pitaka-chinchilla-2022</guid>
+    <category>Does compute decide everything? The bitter lesson and the hardware lottery</category>
+    <pubDate>Tue, 29 Mar 2022 00:00:00 GMT</pubDate>
+    <description>Jordan Hoffmann, Laurent Sifre: For a fixed compute budget, parameters and training data should grow in roughly equal proportion. The 70B-parameter Chinchilla, trained on more data, outperformed the 280B-parameter Gopher.</description>
+  </item>
+  <item>
+    <title>Compute Trends Across Three Eras of Machine Learning</title>
+    <link>https://xiaosuhu.github.io/AI-pitaka/#sevilla-2022</link>
+    <guid isPermaLink="false">ai-pitaka-sevilla-2022</guid>
+    <category>Does compute decide everything? The bitter lesson and the hardware lottery</category>
+    <pubDate>Fri, 11 Feb 2022 00:00:00 GMT</pubDate>
+    <description>Jaime Sevilla, Lennart Heim, Pablo Villalobos: Compiles training compute for over 100 milestone models: before 2010 it doubled roughly every 20 months; in the deep-learning era, about every 6 months, with a separate group of large-scale models far above their contemporaries.</description>
+  </item>
+  <item>
+    <title>On the Opportunities and Risks of Foundation Models</title>
+    <link>https://xiaosuhu.github.io/AI-pitaka/#bommasani-2021</link>
+    <guid isPermaLink="false">ai-pitaka-bommasani-2021</guid>
+    <category>General-purpose or domain-specific models?</category>
+    <pubDate>Mon, 16 Aug 2021 00:00:00 GMT</pubDate>
+    <description>Rishi Bommasani, Percy Liang: Introduces the term “foundation model”: one large pretrained model adapted to many downstream tasks. The authors note that this homogenization brings efficiency but also means every downstream use inherits the model’s defects.</description>
+  </item>
+  <item>
+    <title>Highly accurate protein structure prediction with AlphaFold</title>
+    <link>https://xiaosuhu.github.io/AI-pitaka/#alphafold-2021</link>
+    <guid isPermaLink="false">ai-pitaka-alphafold-2021</guid>
+    <category>General-purpose or domain-specific models?</category>
+    <pubDate>Thu, 15 Jul 2021 00:00:00 GMT</pubDate>
+    <description>John Jumper, Demis Hassabis: In the CASP14 blind assessment, protein structure predictions reached near-experimental accuracy in most cases. The model leans heavily on domain structure: multiple sequence alignments, the Evoformer, and a geometry-aware structure module.</description>
+  </item>
+  <item>
+    <title>The Hardware Lottery</title>
+    <link>https://xiaosuhu.github.io/AI-pitaka/#hooker-2020</link>
+    <guid isPermaLink="false">ai-pitaka-hooker-2020</guid>
+    <category>Does compute decide everything? The bitter lesson and the hardware lottery</category>
+    <pubDate>Mon, 14 Sep 2020 00:00:00 GMT</pubDate>
+    <description>Sara Hooker: Whether a research idea wins often depends on whether it fits the hardware and software available at the time, not on whether it is better in principle; neural networks waiting decades for GPUs are an example. She warns that more specialized hardware makes it harder to try directions that depart from the mainstream.</description>
+  </item>
+  <item>
+    <title>The Computational Limits of Deep Learning</title>
+    <link>https://xiaosuhu.github.io/AI-pitaka/#thompson-2020</link>
+    <guid isPermaLink="false">ai-pitaka-thompson-2020</guid>
+    <category>Does compute decide everything? The bitter lesson and the hardware lottery</category>
+    <pubDate>Fri, 10 Jul 2020 00:00:00 GMT</pubDate>
+    <description>Neil C. Thompson, Kristjan Greenewald, Keeheon Lee, Gabriel F. Manso: After analyzing over a thousand papers, argues that deep-learning progress depends heavily on growth in compute. Continuing at that rate would become economically and environmentally unsustainable, so future progress needs more efficient methods or hardware.</description>
+  </item>
+  <item>
+    <title>Scaling Laws for Neural Language Models</title>
+    <link>https://xiaosuhu.github.io/AI-pitaka/#kaplan-2020</link>
+    <guid isPermaLink="false">ai-pitaka-kaplan-2020</guid>
+    <category>Does compute decide everything? The bitter lesson and the hardware lottery</category>
+    <pubDate>Thu, 23 Jan 2020 00:00:00 GMT</pubDate>
+    <description>Jared Kaplan, Sam McCandlish, Dario Amodei: Language-model loss falls as a power law in parameters, data and compute across many orders of magnitude. Within that range, architectural details such as width and depth matter comparatively little.</description>
+  </item>
+  <item>
+    <title>A Better Lesson</title>
+    <link>https://xiaosuhu.github.io/AI-pitaka/#brooks-2019</link>
+    <guid isPermaLink="false">ai-pitaka-brooks-2019</guid>
+    <category>Does compute decide everything? The bitter lesson and the hardware lottery</category>
+    <pubDate>Tue, 19 Mar 2019 00:00:00 GMT</pubDate>
+    <description>Rodney Brooks: A response to Sutton: many systems that “won by compute” actually rely on human-designed structure (such as the translational invariance of convolutional networks), need large amounts of human-labeled data and energy, and are far from how humans learn.</description>
+  </item>
+  <item>
+    <title>The Bitter Lesson</title>
+    <link>https://xiaosuhu.github.io/AI-pitaka/#sutton-2019</link>
+    <guid isPermaLink="false">ai-pitaka-sutton-2019</guid>
+    <category>Does compute decide everything? The bitter lesson and the hardware lottery</category>
+    <pubDate>Wed, 13 Mar 2019 00:00:00 GMT</pubDate>
+    <description>Rich Sutton: Looking back at chess, Go, speech recognition and computer vision, argues that general methods that scale with computation (search and learning) eventually beat methods that build in human knowledge. Researchers should stop trying to build in “how we think we think.”</description>
+  </item>
+  <item>
+    <title>Creativity and artificial intelligence</title>
+    <link>https://xiaosuhu.github.io/AI-pitaka/#boden-1998</link>
+    <guid isPermaLink="false">ai-pitaka-boden-1998</guid>
+    <category>Can AI autonomously generate good scientific ideas?</category>
+    <pubDate>Sat, 01 Aug 1998 00:00:00 GMT</pubDate>
+    <description>Margaret Boden: Divides creativity into three kinds: combinational (familiar ideas combined in unfamiliar ways), exploratory (reaching new places within an existing conceptual space) and transformational (changing the conceptual space itself). She sees more promise for computers in the first two; transformational creativity is the hardest, and hard to evaluate.</description>
+  </item>
+</channel>
+</rss>
