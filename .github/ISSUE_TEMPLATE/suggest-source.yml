@@ -1,0 +1,36 @@
+name: Suggest a source
+description: Suggest a paper, talk, interview or post that belongs under an existing question.
+title: "[Source] "
+labels: ["source-suggestion"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Link to the source
+      placeholder: https://arxiv.org/abs/...
+    validations:
+      required: true
+  - type: dropdown
+    id: question
+    attributes:
+      label: Which question does it belong to?
+      options:
+        - Can AI autonomously generate good scientific ideas?
+        - "Does compute decide everything? The bitter lesson and the hardware lottery"
+        - General-purpose or domain-specific models?
+        - AI’s real effect in experiments and data analysis
+        - Another question, or a new one
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: What does it say?
+      description: One or two sentences in your own words. The editor will write the final paraphrase and check it against the source.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else (optional)
+      description: Scope or limits of the claim, related work, why it matters.

@@ -1,0 +1,51 @@
+name: Propose a question
+description: Suggest a question about how AI is changing scientific research. The editor reviews proposals and adds a few at a time.
+title: "[Question] "
+labels: ["question-proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for proposing a question. Proposals stay public in the queue; the editor decides which become question pages on the site.
+  - type: textarea
+    id: question
+    attributes:
+      label: The question
+      description: One sentence, phrased as a question.
+      placeholder: Can AI agents replace manual data cleaning in observational studies?
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Research lifecycle stage
+      description: Which stage does it mainly concern? Pick the closest.
+      options:
+        - 1. Problem framing
+        - 2. Data access & discovery
+        - 3. Data preparation
+        - 4. Compute resources
+        - 5. Baseline analysis
+        - 6. Advanced analysis
+        - 7. Custom engineering
+        - 8. Outputs & reproducibility
+        - 9. Knowledge sharing
+        - Cuts across several stages
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters
+      description: Why should researchers care? What would change depending on the answer?
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Starting sources (optional)
+      description: Papers, talks, posts or people who have spoken to it. Links are enough.
+  - type: input
+    id: who
+    attributes:
+      label: Your field or affiliation (optional)
