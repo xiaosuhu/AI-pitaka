@@ -38,7 +38,7 @@ const spark=k=>{const l=qEntries(k);const c=years.map(y=>l.filter(e=>yr(e.d)===y
 
 const qcard=(k,i=0)=>{const q=QS[k],n=qEntries(k).length;
  return `<a class="qc rv ${q.stub?'stub':''}" href="#${k}" style="--d:${i*70}ms">
-  <span class="tag">${q.stages.map(s=>'Stage '+sidx(s)).join(' · ')} · ${esc(q.stages.map(sname).join(', '))}</span>
+  <span class="tag" title="${esc(q.stages.map(sname).join(', '))}">${q.stages.length>1?'Stages '+q.stages.map(sidx).join(', '):'Stage '+sidx(q.stages[0])+' · '+esc(sname(q.stages[0]))}</span>
   <h3>${esc(q.title)}</h3>
   <span class="meta"><span>${q.stub?'Placeholder':n+' entries · '+(q.synth?'synthesis drafted':'synthesis to come')}</span>${q.stub?'':spark(k)}</span></a>`};
 
@@ -79,9 +79,9 @@ views.questions=(focus)=>{
   <div class="btns"><a class="btn p" href="${ASK}" target="_blank" rel="noopener">Propose a question ${arrow}</a><a class="btn" href="${QUEUE}" target="_blank" rel="noopener">See the proposal queue ${arrow}</a></div>
  </div></section>
  <section class="band alt"><div class="wrap">
-  ${STAGES.map((s,i)=>{const ks=Object.keys(QS).filter(k=>QS[k].stages[0]===s.id);const also=stageQs(s.id).filter(k=>!ks.includes(k));
-   return `<div class="srow" id="st-${s.id}"><div class="stagehead rv ${ks.length||also.length?'has':''}"><span class="n">${i+1}</span><h2 style="margin:0">${esc(s.n)}</h2></div>
-   <div class="qgrid">${ks.map(qcard).join('')}${also.length?`<div class="qc open rv"><span class="mute s">Also covered by</span>${also.map(k=>`<a href="#${k}"><b>${esc(QS[k].title)}</b></a>`).join('')}</div>`:''}${!ks.length&&!also.length?`<a class="qc open rv" href="${ASK}" target="_blank" rel="noopener"><span class="tag">Open slot</span><span>No question yet for this stage. Propose one ${arrow}</span></a>`:''}</div></div>`}).join('')}
+  ${STAGES.map((s,i)=>{const ks=stageQs(s.id);
+   return `<div class="srow" id="st-${s.id}"><div class="stagehead rv ${ks.length?'has':''}"><span class="n">${i+1}</span><h2 style="margin:0">${esc(s.n)}</h2></div>
+   <div class="qgrid">${ks.map(qcard).join('')}${!ks.length?`<a class="qc open rv" href="${ASK}" target="_blank" rel="noopener"><span class="tag">Open slot</span><span>No question yet for this stage. Propose one ${arrow}</span></a>`:''}</div></div>`}).join('')}
  </div></section>
  <section class="band"><div class="wrap faq">
   <div class="rv"><h3>How many questions will there be?</h3><p>There is no fixed cap. The plan is a small, curated set: roughly one main question per lifecycle stage, so about nine to a dozen, plus a few that cut across stages. ${open.length} of nine stages are still open.</p></div>

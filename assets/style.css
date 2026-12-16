@@ -171,18 +171,18 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 td,th{border-top:1px solid var(--soft);padding:8px 8px 8px 0;text-align:left;vertical-align:top}
 th{border-top:2px solid var(--rule)}
 footer{border-top:2px solid var(--rule);font-size:14px;color:var(--mute)}
-footer{background:var(--ink);color:color-mix(in srgb,var(--bg) 75%,transparent);border-top:0}
-footer a{color:var(--bg);text-decoration:none}
+footer{--fbg:#141210;--ftx:#f1ede7;background:var(--fbg);color:#aaa39a;border-top:0}
+footer a{color:var(--ftx);text-decoration:none}
 footer a:hover{color:var(--brick)}
 .fgrid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:28px}
-.fgrid h4{color:var(--bg);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px}
+.fgrid h4{color:var(--ftx);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px}
 .fgrid ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.fbrand{font-size:22px;font-weight:700;color:var(--bg);display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.fbrand{font-size:22px;font-weight:700;color:var(--ftx);display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .fbrand svg{width:28px;height:28px}
-.partner{display:inline-block;background:#fff;padding:12px 16px;margin-top:8px;transition:transform .25s var(--ease)}
-.partner:hover{transform:translateY(-2px)}
-.partner img{display:block;width:min(300px,100%);height:auto}
-.fbase{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent);margin-top:32px;padding-top:16px;font-size:13px}
+.partner{display:inline-block;margin-top:14px;opacity:.85;transition:opacity .25s}
+.partner:hover{opacity:1}
+.partner img{display:block;width:min(260px,100%);height:auto}
+.fbase{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;border-top:1px solid #3a3530;margin-top:32px;padding-top:16px;font-size:13px}
 @media(max-width:860px){.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fgrid>div:first-child{grid-column:1/-1}}
 /* reveal */
 .rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
